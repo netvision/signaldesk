@@ -1,0 +1,22 @@
+# secrets — never commit
+.env
+*.env
+!.env.example
+
+# local data — SQLite DBs
+*.db
+*.sqlite
+*.sqlite3
+
+# dedupe state (auto-created)
+pipeline/seen.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

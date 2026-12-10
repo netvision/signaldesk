@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}SignalDesk — {{ story.headline }}{% endblock %}
+{% block content %}
+  <article class="story">
+    <div class="story-meta">
+      <span class="chip chip-source">@{{ story.handle }}</span>
+      {% if story.media and story.media != 'text' %}<span class="chip chip-media">{{ story.media }}</span>{% endif %}
+      {% if story.views %}<span class="chip chip-views">{{ story.views }} views</span>{% endif %}
+    </div>
+    <h1 class="story-headline">{{ story.headline }}</h1>
+    <div class="story-byline">
+      {% if story.posted_at_ist %}<span>{{ story.posted_at_ist }}</span> · {% endif %}
+      <span>published {{ story.created_at[:16] }}</span>
+    </div>
+    <div class="story-body">{{ story.body | paras }}</div>
+    <div class="story-actions">
+      <a class="btn btn-primary" href="{{ story.source_url }}" target="_blank" rel="noopener noreferrer">
+        Read original on @{{ story.handle }} ↗
+      </a>
+      <a class="btn" href="/">← All stories</a>
+    </div>
+    <p class="story-caveat">
+      Story is a re-wording of the channel's post. The channel is an opinion-leaning source;
+      claims above are its framing, not independently verified facts.
+    </p>
+  </article>
+{% endblock %}

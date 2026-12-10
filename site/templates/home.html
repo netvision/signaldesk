@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}SignalDesk — Latest stories{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div class="page-eyebrow">Newsroom</div>
+    <h1 class="page-title">Latest stories</h1>
+    <p class="page-sub">
+      Short re-worded stories from {{ sources|length }} source channel{{ 's' if sources|length != 1 else '' }} ·
+      {{ total }} story{{ 'ies' if total != 1 else '' }} published
+    </p>
+  </div>
+  {% if stories %}
+  <div class="story-grid">
+    {% for s in stories %}
+    <a class="card" href="/story/{{ s.id }}">
+      <div class="card-meta">
+        <span class="chip chip-source">@{{ s.handle }}</span>
+        {% if s.media and s.media != 'text' %}<span class="chip chip-media">{{ s.media }}</span>{% endif %}
+        {% if s.views %}<span class="chip chip-views">{{ s.views }} views</span>{% endif %}
+      </div>
+      <h2 class="card-headline">{{ s.headline }}</h2>
+      {% if s.summary_line %}<p class="card-summary">{{ s.summary_line }}</p>{% endif %}
+      <div class="card-foot">
+        {% if s.posted_at_ist %}<span class="card-when">{{ s.posted_at_ist }}</span>{% endif %}
+        <span class="card-cta">Read →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <p>No stories yet.</p>
+    <p class="empty-sub">The first run will publish stories to this page. Check back soon.</p>
+  </div>
+  {% endif %}
+{% endblock %}

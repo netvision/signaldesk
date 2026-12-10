@@ -1,0 +1,224 @@
+# SignalDesk
+
+A public, database-driven template website that collects short news stories from
+public Telegram channels. A cronjob runs every 6 hours, reads new posts, writes
+a short story per post (with web cross-check), and publishes them to the site.
+
+```
+ Telegram channel (public)
+   │
+   ▼
+ pipeline/collect.py  ──▶  new posts (JSON)          ← this machine
+   │
+   ▼
+ stories written by the cronjob (one short story per new post)
+   │
+   ▼
+ pipeline/publish.py  ──POST /api/posts──▶  Flask + SQLite site  ← your Linode VPS
+   ▼
+ public website (/, /story/<id>, /about)
+```
+
+## Repo layout
+
+```
+signaldesk/
+├── README.md            ← this file
+├── site/                ← deployed on the VPS
+│   ├── app.py            Flask app (routes, /api/posts)
+│   ├── db.py             SQLite schema + helpers
+│   ├── templates/        Jinja2 templates
+│   ├── static/style.css  styling
+│   └── requirements.txt  Flask + gunicorn
+└── pipeline/
+    ├── handles.json      ← channels to track (add handles here)
+    ├── collect.py        fetch + dedupe (prints new posts JSON)
+    ├── publish.py        POST stories to the VPS endpoint
+    └── seen.json         (auto-created) ids already published
+```
+
+## Add a channel
+
+Edit `pipeline/handles.json` — a JSON array of handles (e.g.
+`["findevindex", "someotherhandle"]`). The next run picks it up.
+Channels must be **public** (the public preview page must work).
+
+## VPS deploy guide (Linode)
+
+Everything below runs on your Linode VPS (Ubuntu 22.04+). **Confirmed settings:**
+
+- **Public domain:** `signaldesk.netserve.in`
+- **Deploy method:** guide-only — you run these steps manually (I have no SSH access)
+- **Cadence:** every 6 hours, Asia/Kolkata
+- **Handles:** `findevindex` (more to be added as you send them)
+
+### 1. Install base packages
+
+```bash
+sudo apt update
+sudo apt install -y python3-venv nginx ufw certbot python3-certbot-nginx git
+```
+
+### 2. Create a dedicated app user
+
+```bash
+sudo useradd --system --no-create-home --shell /usr/sbin/nologin signaldesk
+sudo mkdir -p /srv/signaldesk
+sudo chown -R signaldesk:signaldesk /srv/signaldesk
+```
+
+Copy the `site/` directory to `/srv/signaldesk/site`:
+
+```bash
+git clone <your-repo-url> /tmp/signaldesk   # or rsync / scp the repo over
+sudo cp -r /tmp/signaldesk/site /srv/signaldesk/site
+sudo chown -R signaldesk:signaldesk /srv/signaldesk
+```
+
+### 3. Python virtual environment + app
+
+```bash
+cd /srv/signaldesk/site
+sudo python3 -m venv venv
+sudo ./venv/bin/pip install -r requirements.txt
+```
+
+Test the site:
+
+```bash
+sudo -u signaldesk ./venv/bin/python app.py &
+curl -s http://127.0.0.1:8000/health
+# → {"status": "ok", "stories": 0}
+kill %1
+```
+
+### 4. systemd service (auto-start)
+
+Create a secrets file on the VPS — **do not** put the token inline in the unit:
+
+```bash
+sudo install -m 600 -o signaldesk -g signaldesk /dev/null /srv/signaldesk/signaldesk.env
+sudo chmod 600 /srv/signaldesk/signaldesk.env
+sudo bash -c 'cat >> /srv/signaldesk/signaldesk.env <<"EOF"
+SIGNALDESK_API_TOKEN=CHANGE-ME-WITH-A-LONG-RANDOM-TOKEN
+SIGNALDESK_DB=/srv/signaldesk/site/signaldesk.db
+EOF'
+```
+
+Generate the real token and fill the file:
+
+```bash
+openssl rand -hex 32   # paste the output into the file above
+```
+
+Then the unit:
+
+```bash
+sudo tee /etc/systemd/system/signaldesk.service >/dev/null <<'EOF'
+[Unit]
+Description=SignalDesk Flask site
+After=network.target
+
+[Service]
+User=signaldesk
+Group=signaldesk
+WorkingDirectory=/srv/signaldesk/site
+EnvironmentFile=/srv/signaldesk/signaldesk.env
+ExecStart=/srv/signaldesk/site/venv/bin/gunicorn -w 2 -b 127.0.0.1:8000 app:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+EOF
+sudo systemctl daemon-reload
+sudo systemctl enable --now signaldesk
+sudo systemctl status signaldesk
+```
+
+### 5. nginx reverse proxy + TLS
+
+```bash
+sudo tee /etc/nginx/sites-available/signaldesk >/dev/null <<'EOF'
+server {
+    listen 80;
+    server_name signaldesk.netserve.in;  # <-- replace if you use a different domain
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+EOF
+sudo ln -s /etc/nginx/sites-available/signaldesk /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+Then TLS (once your domain's DNS points at the VPS):
+
+```bash
+sudo certbot --nginx -d signaldesk.netserve.in  # <-- replace if you use a different domain
+```
+
+### 6. Firewall
+
+```bash
+sudo ufw allow OpenSSH
+sudo ufw allow 'Nginx Full'
+sudo ufw enable
+```
+
+### 7. Connect the pipeline (this machine)
+
+On the machine running the cronjob, create `~/.signaldesk.env`:
+
+```bash
+cat > ~/.signaldesk.env <<'EOF'
+SIGNALDESK_API_URL=https://signaldesk.netserve.in
+SIGNALDESK_API_TOKEN=<the same token you put in the systemd unit>
+EOF
+chmod 600 ~/.signaldesk.env
+```
+
+### 8. Take it offline temporarily (optional)
+
+The site is public by design (no auth on read pages). Pause the cronjob
+from Hermes to stop publishing.
+
+## Running the pipeline
+
+Manually test any time:
+
+```bash
+cd /root/signaldesk/pipeline
+python3 collect.py --json /tmp/new.json   # prints new posts
+python3 publish.py /tmp/stories.json      # posts to the VPS
+```
+
+The Hermes cronjob (every 6 hours) does exactly this automatically:
+collect → one short story per new post (research with a web check) →
+publish. What the cronjob does not do:
+
+- **Cannot post to channels** — reads only.
+- **Cannot see photos/videos/polls** — the public preview hides media;
+  stories never claim anything about unreadable media.
+- **Cannot guarantee the accuracy of channel claims** — the publication
+  page carries an explicit caveat, and stories cross-check headline
+  claims where the channel makes strong specific assertions.
+
+## Limits of `t.me/s/` scraping
+
+The public preview page is a viewer convenience, not a public API. It can
+break or change. If collection starts failing, check that the channel's
+preview renders (visit `https://t.me/s/<handle>` in a browser).
+
+## Cronjob status
+
+The Hermes cronjob is created but **paused** (`96f5e7ddbad2`, "SignalDesk — Telegram → stories",
+every 6h, Asia/Kolkata, deliver=origin). It is paused because the VPS deploy is not yet done and
+`~/.signaldesk.env` is not yet configured — once those are in place, resume it with
+`cronjob action=resume job_id=96f5e7ddbad2`. It has already been created with the correct
+prompt; it will not fabricate publish results if the endpoint is unreachable.

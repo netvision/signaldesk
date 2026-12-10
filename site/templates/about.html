@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}SignalDesk — Sources & Method{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div class="page-eyebrow">Method</div>
+    <h1 class="page-title">Sources &amp; method</h1>
+  </div>
+
+  <section class="about-block">
+    <h2>How this site works</h2>
+    <ol class="about-list">
+      <li>Public Telegram channels are read via their public preview pages.</li>
+      <li>New posts are detected and each is re-worded into a short story.</li>
+      <li>Headline claims are spot-checked against the web where possible.</li>
+      <li>Stories are published here with full attribution and a link back.</li>
+    </ol>
+  </section>
+
+  <section class="about-block">
+    <h2>Sources</h2>
+    <ul class="source-list">
+      {% for s in sources %}
+      <li class="source-row">
+        <a class="source-handle" href="{{ s.url }}" target="_blank" rel="noopener noreferrer">@{{ s.handle }}</a>
+        <span class="source-stats">
+          {{ s.post_count }} story{{ 'ies' if s.post_count != 1 else '' }} · last seen {{ s.last_seen[:16] }}
+        </span>
+      </li>
+      {% else %}
+      <li class="source-row"><span class="source-stats">No sources configured yet.</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="about-block">
+    <h2>Important</h2>
+    <p>
+      Telegram channels are opinion-leaning sources. Some lean toward particular political or
+      financial positions, so treat every claim as the channel's framing, not as established
+      fact. Media (photos, video, polls) is not readable in the public preview and is not used
+      in any story. Nothing here is a substitute for verified reporting.
+    </p>
+    <p class="about-total">{{ total }} story{{ 'ies' if total != 1 else '' }} published.</p>
+  </section>
+{% endblock %}
