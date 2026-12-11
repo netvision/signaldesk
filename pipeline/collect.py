@@ -55,6 +55,33 @@ def load_handles():
     return [h.strip().lstrip("@").lower() for h in raw if h and h.strip()]
 
 
+BG_RE = re.compile(r"background-image:\s*url\(\s*['\"]?([^'\")]+)['\"]?\s*\)", re.I)
+
+
+def _bg_urls(wrap):
+    """Extract background-image URLs from a wrap (blurred low-res preview
+    thumbnails used by the public feed)."""
+    urls = []
+    for el in wrap.select("[style*='background-image']"):
+        style = el.get("style", "")
+        for m in BG_RE.finditer(style):
+            u = m.group(1).strip()
+            if u.startswith("//"):
+                u = "https:" + u
+            if u.startswith("http") and "/img/emoji/" not in u:
+                # Keep real media previews (cdn5.telesco.pe); skip emoji
+                # glyphs and other decorative backgrounds.
+                urls.append(u)
+    # dedupe, keep order
+    seen = set()
+    out = []
+    for u in urls:
+        if u not in seen:
+            seen.add(u)
+            out.append(u)
+    return out
+
+
 def parse_posts(html, channel):
     soup = BeautifulSoup(html, "lxml")
     posts = []
@@ -85,12 +112,17 @@ def parse_posts(html, channel):
             text = poll["question"] + " — " + ", ".join(f'{o["pct"]} {o["text"]}' for o in opts)
         views_el = wrap.select_one(".tgme_widget_message_views")
         views = views_el.get_text(strip=True) if views_el else ""
+        images = _bg_urls(wrap)
+        videos = []
+        video_el = wrap.select_one("video")
+        if video_el and video_el.get("src"):
+            videos.append(video_el.get("src").strip())
         if wrap.select_one(".tgme_widget_message_poll_option_text"):
             media = "poll"
-        elif wrap.select_one(".tgme_widget_message_photo"):
-            media = "photo"
-        elif wrap.select_one(".tgme_widget_message_video"):
+        elif videos:
             media = "video"
+        elif wrap.select_one(".tgme_widget_message_photo") or images:
+            media = "photo"
         else:
             media = "text"
         posts.append({
@@ -102,6 +134,8 @@ def parse_posts(html, channel):
             "time_ist": dt_utc.astimezone(IST).strftime("%H:%M") if dt_utc else None,
             "views": views,
             "media": media,
+            "media_images": images,
+            "media_videos": videos,
             "text": clean_text(text),
             "poll": poll,
         })

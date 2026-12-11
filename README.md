@@ -8,7 +8,7 @@ a short story per post (with web cross-check), and publishes them to the site.
  Telegram channel (public)
    │
    ▼
- pipeline/collect.py  ──▶  new posts (JSON)          ← this machine
+ pipeline/collect.py  ──▶  new posts (JSON, incl. media)  ← this machine
    │
    ▼
  stories written by the cronjob (one short story per new post)
@@ -30,6 +30,7 @@ signaldesk/
 │   ├── enrichment.py     loads site/enrichments.json (fact-check data)
 │   ├── tags.py           loads site/tags.json (topic tags)
 │   ├── tags.json         topic tags per story id
+│   ├── media.json        overlay: low-res previews for pre-media stories (see below)
 │   ├── enrichments.json  verified fact-check per story (see below)
 │   ├── templates/        Jinja2 templates
 │   ├── static/style.css  styling
@@ -77,6 +78,27 @@ The vocabulary is deliberately small (Markets · AI · Corporate · Energy ·
 Infrastructure · Defense · Finance · World · Auto · Science · Cybersecurity ·
 Entertainment · Society). Stories without an entry have no tags — same rule
 as enrichment: data-driven, not DB-backed.
+
+
+## Media previews
+
+Public Telegram posts hide their original media, but the preview page still
+exposes **low-resolution** photo thumbnails (`background-image` CSS URLs) and
+`<video src>` links. `collect.py` extracts those best-effort:
+
+- `media_images[]` — https URLs to low-res photo previews (skips `/img/emoji/`)
+- `media_videos[]` — https `<video>` sources
+- `media` — `poll` > `video` > `photo` > `text`
+
+The site renders these as **clearly-labelled previews** (never as original
+files), with a link to the original post. Two caveats, always stated on the
+page: previews are low-res and not the channel's originals, and nothing is
+ever claimed about unreadable polls or video beyond what the preview exposes.
+
+Pre-pipeline stories (published before media extraction) carry no media in the
+DB — the site falls back to `site/media.json`, a small hand-built overlay of
+those preview URLs keyed by story id. New stories carry media straight from
+the DB (collect → publish), so the overlay is only needed for old ids.
 
 ## VPS deploy guide (Linode)
 
@@ -238,8 +260,8 @@ collect → one short story per new post (research with a web check) →
 publish. What the cronjob does not do:
 
 - **Cannot post to channels** — reads only.
-- **Cannot see photos/videos/polls** — the public preview hides media;
-  stories never claim anything about unreadable media.
+- **Media previews are low-res and best-effort** — no original files, no
+  poll data; stories never claim media is visible beyond what the preview exposes.
 - **Cannot guarantee the accuracy of channel claims** — the publication
   page carries an explicit caveat, and stories cross-check headline
   claims where the channel makes strong specific assertions.

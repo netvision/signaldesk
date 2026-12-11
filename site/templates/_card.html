@@ -1,21 +1,38 @@
-{% macro card(s, enriched_map, tags_map) %}
+{% macro card(s, enriched_map, tags_map, media_map) %}
 <a class="card" href="/story/{{ s.id }}">
-  <div class="card-meta">
-    <span class="chip chip-source">@{{ s.handle }}</span>
-    {% if s.id in enriched_map %}<span class="chip chip-verified">✔ fact-checked</span>{% endif %}
-    {% if s.media and s.media != 'text' %}<span class="chip chip-media">{{ s.media }}</span>{% endif %}
-    {% if s.views %}<span class="chip chip-views">{{ s.views }} views</span>{% endif %}
-  </div>
-  {% if tags_map.get(s.id, []) %}
-  <div class="card-tags">
-    {% for t in tags_map.get(s.id, []) %}<span class="chip chip-tag">{{ t }}</span>{% endfor %}
-  </div>
+  {% if media_map.get(s.id, {"images": [], "videos": []}).get("images") %}
+  <span class="card-media">
+    <img src="{{ media_map[s.id].images[0] }}" alt="" loading="lazy" onerror="this.closest('.card-media').remove()" />
+    {% if media_map[s.id].get("videos") %}
+    <span class="media-badge">Video</span>
+    {% else %}
+    <span class="media-badge">Photo</span>
+    {% endif %}
+  </span>
   {% endif %}
-  <h2 class="card-headline">{{ s.headline }}</h2>
-  {% if s.summary_line %}<p class="card-summary">{{ s.summary_line }}</p>{% endif %}
-  <div class="card-foot">
-    {% if s.posted_at_ist %}<span class="card-when">{{ s.posted_at_ist }}</span>{% endif %}
-    <span class="card-cta">Read →</span>
-  </div>
+  <span class="card-body">
+    <span class="card-top">
+      <span class="card-handle">@{{ s.handle }}</span>
+      <span class="card-time">{{ s.posted_at_ist }}</span>
+    </span>
+    <span class="card-title">{{ s.headline }}</span>
+    {% if s.summary_line %}
+    <span class="card-summary">{{ s.summary_line }}</span>
+    {% endif %}
+    <span class="card-foot">
+      <span class="card-tags">
+        {% for tag in tags_map.get(s.id, []) %}<span class="tag-chip">{{ tag }}</span>{% endfor %}
+      </span>
+      {% if enriched_map.get(s.id) %}
+      <span class="chip-fact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Fact-checked
+      </span>
+      {% endif %}
+      <span class="card-cta">Read
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </span>
+  </span>
 </a>
 {% endmacro %}

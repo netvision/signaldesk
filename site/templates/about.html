@@ -1,46 +1,46 @@
 {% extends "base.html" %}
-{% block title %}SignalDesk — Sources & Method{% endblock %}
-{% block content %}
-  <div class="page-head">
-    <div class="page-eyebrow">Method</div>
-    <h1 class="page-title">Sources &amp; method</h1>
-  </div>
+{% block title %}SignalDesk — How this works{% endblock %}
 
-  <section class="about-block">
-    <h2>How this site works</h2>
-    <ol class="about-list">
-      <li>Public Telegram channels are read via their public preview pages.</li>
-      <li>New posts are detected and each is re-worded into a short story.</li>
-      <li>Headline claims are fact-checked against independent sources; each story carries a Fact-check block stating what was verified and what remains the channel's framing.</li>
-      <li>Each story is tagged with topic labels (Markets, AI, Corporate, Energy, Infrastructure, Defense, Finance, World, Auto, Science, Cybersecurity, Entertainment, Society) — browse by topic from any story page.</li>
-      <li>Stories are published here with full attribution and a link back.</li>
+{% block body %}
+<article class="narrow">
+
+  <section class="about-section" style="padding-top: 26px;">
+    <span class="kicker">About SignalDesk</span>
+    <h1 class="hero-title" style="font-size: clamp(1.9rem, 4.6vw, 2.7rem); margin-bottom: 16px;">Clearly-attributed news, <em>made simple</em>.</h1>
+    <p class="lede">SignalDesk is a daily brief of short stories re-written from public Telegram channels. Every story is clearly attributed to its source channel, fact-checked, tagged by topic, and linked back to the original post — so you can judge for yourself.</p>
+  </section>
+
+  <section class="about-section">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Collect</strong> — the pipeline reads the public preview page of the source channel (<a href="https://t.me/findevindex" target="_blank" rel="noopener noreferrer">@findevindex</a>) and pulls the latest posts.</li>
+      <li><strong>Re-write</strong> — each story is re-written into a short, plain-English brief with its headline and a one-line summary.</li>
+      <li><strong>Verify</strong> — stories are cross-checked against original sources before they are shown. Unverifiable or unsourced claims are dropped, never invented.</li>
+      <li><strong>Publish</strong> — verified stories are published here, tagged by topic, with links back to the original Telegram post.</li>
     </ol>
   </section>
 
-  <section class="about-block">
-    <h2>Sources</h2>
-    <ul class="source-list">
-      {% for s in sources %}
-      <li class="source-row">
-        <a class="source-handle" href="{{ s.url }}" target="_blank" rel="noopener noreferrer">@{{ s.handle }}</a>
-        <span class="source-stats">
-          {{ s.post_count }} story{{ 'ies' if s.post_count != 1 else '' }} · last seen {{ s.last_seen[:16] }}
-        </span>
-      </li>
-      {% else %}
-      <li class="source-row"><span class="source-stats">No sources configured yet.</span></li>
-      {% endfor %}
-    </ul>
+  <section class="about-section">
+    <h2>Fact-checking &amp; media</h2>
+    <p>SignalDesk never fabricates sources, quotes or statistics. Where a claim cannot be verified, it is either re-stated as the channel's own wording or dropped. Photos are not stored here — the public post pages only expose low-resolution blurred previews, labelled as previews. Videos are embedded directly from the public post (the only original media the public channel view serves). A link to the original post is always provided.</p>
   </section>
 
-  <section class="about-block">
-    <h2>Important</h2>
-    <p>
-      Telegram channels are opinion-leaning sources. Some lean toward particular political or
-      financial positions, so treat every claim as the channel's framing, not as established
-      fact. Media (photos, video, polls) is not readable in the public preview and is not used
-      in any story. Nothing here is a substitute for verified reporting.
-    </p>
-    <p class="about-total">{{ total }} story{{ 'ies' if total != 1 else '' }} published.</p>
+  <section class="about-section">
+    <h2>Why no original media?</h2>
+    <p>Telegram's public view (<code>t.me/s/</code>) never exposes the channel's original files — for photos and images it only shows tiny blurred previews and one low-quality image per post. Videos, when present, are served by the public page directly and are embedded as-is. This means re-hosting the channel's original photos/videos would require a fetch/storage pipeline that does not exist and would misrepresent ownership and rights for channel-owned content. So instead we:</p>
+    <ul>
+      <li>show the low-resolution preview thumbnails that the public page exposes, clearly labelled as previews;</li>
+      <li>embed videos, when the public page serves them, directly from the original post — never re-hosted;</li>
+      <li>link out to the original Telegram post, where the original media lives;</li>
+      <li>never re-host or re-publish channel-owned photos or images.</li>
+    </ul>
+    <p>Original media — higher resolution, full quality — is always viewable in the original post: <a href="https://t.me/findevindex" target="_blank" rel="noopener noreferrer">@findevindex</a>.</p>
   </section>
+
+  <section class="about-section">
+    <h2>About the sources</h2>
+    <p>The public preview page is the only reachable view of the source channel. It shows text, poll data, engagement counts and blurred photo/video previews — but never the original files. Every story links to its original post, and no content is reproduced beyond the re-written summary and the labelled preview.</p>
+  </section>
+
+</article>
 {% endblock %}

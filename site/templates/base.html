@@ -1,37 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}SignalDesk{% endblock %}</title>
-  <meta name="description" content="Short news stories re-written from public Telegram channels.">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{% block title %}SignalDesk{% endblock %}</title>
+<meta name="description" content="SignalDesk — a daily brief of sharp, clearly-attributed stories, fact-checked and re-written from public Telegram channels." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316130f'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h10' stroke='%23e0a526' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/style.css" />
+{% block head_extra %}{% endblock %}
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap">
-      <a class="brand" href="/">
-        <span class="brand-mark">◆</span>
-        <span class="brand-text">Signal<span class="brand-accent">Desk</span></span>
-      </a>
-      <nav class="nav">
-        <a href="/">Latest</a>
-        <a href="/about">Sources &amp; Method</a>
-      </nav>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="/" aria-label="SignalDesk home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e0a526" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </span>
+      <span class="brand-word">Signal<span class="accent">Desk</span></span>
+      <span class="brand-tag">Daily Brief</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="/">Stories</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link nav-cta" href="https://t.me/findevindex" target="_blank" rel="noopener noreferrer">Source ↗</a>
+    </nav>
+  </div>
+</header>
+
+{% block hero %}{% endblock %}
+
+<main class="wrap">
+  {% block body %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <a class="footer-word" href="/">Signal<span class="accent">Desk</span></a>
+      <p class="footer-note">Clearly-attributed short stories, re-written from public Telegram channels — fact-checked, tagged, and re-written for a general audience. Nothing here is invented; links to the original posts and sources are always provided.</p>
     </div>
-  </header>
-  <main class="wrap">
-    {% block content %}{% endblock %}
-  </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <p class="footer-note">
-        Stories are re-worded from public Telegram channels for convenience. Each source is quoted
-        with attribution and a link back. Claims are the channel's framing, not independently verified —
-        nothing here is an authoritative news service.
-      </p>
-      <p class="footer-fine">SignalDesk · automated newsroom · not affiliated with any channel</p>
+    <div class="footer-links">
+      <span class="lbl">Navigate</span>
+      <a href="/">Latest stories</a>
+      <a href="/about">How this works</a>
+      <a href="https://t.me/findevindex" target="_blank" rel="noopener noreferrer">Source channel ↗</a>
     </div>
-  </footer>
+  </div>
+  <div class="footer-fine">
+    <span>© SignalDesk</span>
+    <span>Videos are embedded from the public post; photos are low-resolution previews clearly labelled and linked to the original posts.</span>
+  </div>
+</footer>
+
 </body>
 </html>

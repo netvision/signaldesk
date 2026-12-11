@@ -48,10 +48,15 @@ def get_tags(story_id):
     return load_tags().get(int(story_id), [])
 
 
-def all_tags():
-    """Sorted list of tags present in the data, with story counts."""
+def tag_counts():
+    """Dict of tag -> story count, sorted by count desc then tag."""
     counts = {}
     for tags in load_tags().values():
         for t in tags:
             counts[t] = counts.get(t, 0) + 1
-    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    return dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
+
+
+def all_tags():
+    """Flat sorted list of tags present in the data."""
+    return sorted(tag_counts().keys())

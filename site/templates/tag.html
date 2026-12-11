@@ -1,29 +1,32 @@
 {% extends "base.html" %}
-{% from "_card.html" import card with context %}
-{% block title %}SignalDesk — {{ tag }}{% endblock %}
-{% block content %}
-  <div class="page-head">
-    <div class="page-eyebrow"><a class="tag-back" href="/">← Latest stories</a></div>
-    <h1 class="page-title">{{ tag }}</h1>
-    <p class="page-sub">{{ total }} story{{ 'ies' if total != 1 else '' }} tagged “{{ tag }}”</p>
-  </div>
+{% block title %}SignalDesk — {{ tag }} stories{% endblock %}
 
-  {% if all_tags %}
-  <div class="tag-strip">
-    {% for t, c in all_tags %}<a class="tag-pill{{ ' is-active' if t == tag else '' }}" href="/tag/{{ t }}">{{ t }} <span class="tag-count">{{ c }}</span></a>{% endfor %}
-  </div>
-  {% endif %}
+{% from "_card.html" import card %}
 
+{% block hero %}
+<section class="hero">
+  <div class="hero-inner tag-hero-hero" style="padding-bottom: 36px;">
+    <span class="hero-eyebrow">Topic</span>
+    <h1 class="hero-title"><em>{{ tag }}</em></h1>
+    <p class="hero-sub">{{ stories|length }} {{ 'story' if stories|length == 1 else 'stories' }} on this topic — fact-checked and linked to their original sources.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block body %}
+<div class="section-gap" style="padding-top: 6px;">
   {% if stories %}
-  <div class="story-grid">
+  <section class="grid" aria-label="{{ tag }} stories">
     {% for s in stories %}
-      {{ card(s, enriched, tags) }}
+      {{ card(s, enriched_map, tags_map, media_map) }}
     {% endfor %}
-  </div>
+  </section>
   {% else %}
   <div class="empty">
-    <p>No stories tagged “{{ tag }}” yet.</p>
-    <p class="empty-sub">Tag data lives in <a href="/about">the site's tags.json</a> — new stories tagged in the pipeline (or in tags.json) will show up here.</p>
+    <span class="empty-icon">🏷️</span>
+    <h2>No stories tagged “{{ tag }}” yet</h2>
   </div>
   {% endif %}
+  <a class="tag-back" href="/">← All stories</a>
+</div>
 {% endblock %}
