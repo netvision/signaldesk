@@ -21,7 +21,9 @@ Each story in the JSON file must look like:
   }
 
 On a successful response (201 created or 200 exists), the matching post id
-is marked as seen in seen.json. Story files with a failed POST are not
+is marked as seen in seen.json, and the story's database id (the "id" in the API's
+response) is printed as ", story id N" so the cronjob can key
+site/enrichments.json entries by it. Story files with a failed POST are not
 marked, so the next run re-picks them.
 """
 
@@ -135,11 +137,16 @@ def main():
             if key:
                 seen.add(f"{key[0]}:{key[1]}")
                 marked = True
+        story_id = None
+        body = r.get("body")
+        if isinstance(body, dict):
+            story_id = body.get("id")
         results.append({
             "headline": story.get("headline", "")[:80],
             "ok": r["ok"],
             "status_code": r["status_code"],
-            "response": str(r.get("body", ""))[:200],
+            "story_id": story_id,
+            "response": str(body)[:200],
         })
         if not r["ok"]:
             print(f"FAIL [{story.get('headline','?')[:60]}] HTTP {r['status_code']}: {r['body']}", file=sys.stderr)
@@ -150,7 +157,8 @@ def main():
     print(f"\nPublished {ok}/{len(results)} stories")
     for x in results:
         mark = "ok" if x["ok"] else "FAIL"
-        print(f"  [{mark}] {x['headline']} (HTTP {x['status_code']})")
+        suffix = f", story id {x['story_id']}" if x.get("story_id") else ""
+        print(f"  [{mark}] {x['headline']} (HTTP {x['status_code']}{suffix})")
     sys.exit(0 if ok == len(results) else 1)
 
 

@@ -272,6 +272,13 @@ The public preview page is a viewer convenience, not a public API. It can
 break or change. If collection starts failing, check that the channel's
 preview renders (visit `https://t.me/s/<handle>` in a browser).
 
+## Pipeline notes
+
+- `pipeline/publish.py` output prints `, story id N` for each ok story so the
+  cronjob can key `site/enrichments.json` entries by id.
+- `pipeline/fact-check.md` — the fact-check protocol (claims → web check →
+  HTTP-verified sources → entry into `site/enrichments.json`).
+
 ## Cronjob status
 
 The Hermes cronjob (`96f5e7ddbad2`, "SignalDesk — Telegram → stories", every 6h,
@@ -279,5 +286,9 @@ Asia/Kolkata, deliver=origin) is **enabled** and runs the full collect → write
 It will not fabricate publish results if the endpoint is unreachable.
 
 Known limitation: the cronjob does **not** yet fact-check each new story or write it
-into `enrichments.json` — that is the next step and will be a separate change to the
-cron prompt (give it the fact-checking instructions first).
+into `enrichments.json`. The fact-check protocol is documented in
+`pipeline/fact-check.md` (pick claims → web-check → write an entry keyed by the
+story id that `pipeline/publish.py` prints for ok stories). Wiring it in is a
+small change to the cron prompt — until then, stories render as published
+(channel body + caveat) and the fact-check block only appears when an entry is
+added by hand.
