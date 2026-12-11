@@ -155,3 +155,25 @@ body {
 .factcheck-sources li { font-size: 0.9rem; }
 .factcheck-sources a { color: #245f2e; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .factcheck-sources a:hover { color: #173f1e; }
+
+/* tag chips + tag browser */
+.chip-tag { background: #e9ecdc; color: #42513a; font-weight: 600; text-decoration: none; }
+a.chip-tag:hover { background: #d9e0c9; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 22px; }
+.tag-strip-label {
+  font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 0.8rem; color: var(--muted);
+  margin-right: 4px; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.tag-pill {
+  display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+  background: #f2ede2; color: #3f3a30; border: 1px solid #e0d6c2;
+  font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 0.78rem; font-weight: 600;
+  padding: 0.3rem 0.75rem; border-radius: 999px; transition: background 0.12s ease;
+}
+.tag-pill:hover { background: #e8e0cf; }
+.tag-pill.is-active { background: #2e2a23; color: #f5efe3; border-color: #2e2a23; }
+.tag-count { opacity: 0.55; font-weight: 700; }
+.tag-back { color: var(--gold-deep); text-decoration: none; font-weight: 700; }
+.tag-back:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .tag-pill { transition: none; } }

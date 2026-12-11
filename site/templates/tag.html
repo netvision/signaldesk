@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_card.html" import card with context %}
+{% block title %}SignalDesk — {{ tag }}{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div class="page-eyebrow"><a class="tag-back" href="/">← Latest stories</a></div>
+    <h1 class="page-title">{{ tag }}</h1>
+    <p class="page-sub">{{ total }} story{{ 'ies' if total != 1 else '' }} tagged “{{ tag }}”</p>
+  </div>
+
+  {% if all_tags %}
+  <div class="tag-strip">
+    {% for t, c in all_tags %}<a class="tag-pill{{ ' is-active' if t == tag else '' }}" href="/tag/{{ t }}">{{ t }} <span class="tag-count">{{ c }}</span></a>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if stories %}
+  <div class="story-grid">
+    {% for s in stories %}
+      {{ card(s, enriched, tags) }}
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <p>No stories tagged “{{ tag }}” yet.</p>
+    <p class="empty-sub">Tag data lives in <a href="/about">the site's tags.json</a> — new stories tagged in the pipeline (or in tags.json) will show up here.</p>
+  </div>
+  {% endif %}
+{% endblock %}

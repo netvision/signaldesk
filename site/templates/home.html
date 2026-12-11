@@ -1,37 +1,30 @@
 {% extends "base.html" %}
+{% from "_card.html" import card with context %}
 {% block title %}SignalDesk — Latest stories{% endblock %}
 {% block content %}
   <div class="page-head">
-    <div class="page-eyebrow">Newsroom</div>
-    <h1 class="page-title">Latest stories</h1>
-    <p class="page-sub">
-      Short re-worded stories from {{ sources|length }} source channel{{ 's' if sources|length != 1 else '' }} ·
-      {{ total }} story{{ 'ies' if total != 1 else '' }} published
-    </p>
+    <div class="page-eyebrow">Latest</div>
+    <h1 class="page-title">The Signal Desk</h1>
+    <p class="page-sub">{{ total }} story{{ 'ies' if total != 1 else '' }} across the channels. {% if enriched %}{{ enriched|length }} fact-checked.{% endif %}</p>
   </div>
+
+  {% if all_tags %}
+  <div class="tag-strip">
+    <span class="tag-strip-label">Browse by topic:</span>
+    {% for t, c in all_tags %}<a class="tag-pill" href="/tag/{{ t }}">{{ t }} <span class="tag-count">{{ c }}</span></a>{% endfor %}
+  </div>
+  {% endif %}
+
   {% if stories %}
   <div class="story-grid">
     {% for s in stories %}
-    <a class="card" href="/story/{{ s.id }}">
-      <div class="card-meta">
-        <span class="chip chip-source">@{{ s.handle }}</span>
-        {% if s.id in enriched %}<span class="chip chip-verified">✔ fact-checked</span>{% endif %}
-        {% if s.media and s.media != 'text' %}<span class="chip chip-media">{{ s.media }}</span>{% endif %}
-        {% if s.views %}<span class="chip chip-views">{{ s.views }} views</span>{% endif %}
-      </div>
-      <h2 class="card-headline">{{ s.headline }}</h2>
-      {% if s.summary_line %}<p class="card-summary">{{ s.summary_line }}</p>{% endif %}
-      <div class="card-foot">
-        {% if s.posted_at_ist %}<span class="card-when">{{ s.posted_at_ist }}</span>{% endif %}
-        <span class="card-cta">Read →</span>
-      </div>
-    </a>
+      {{ card(s, enriched, tags) }}
     {% endfor %}
   </div>
   {% else %}
   <div class="empty">
     <p>No stories yet.</p>
-    <p class="empty-sub">The first run will publish stories to this page. Check back soon.</p>
+    <p class="empty-sub">Run the pipeline (or check the cronjob) — new stories will appear here automatically.</p>
   </div>
   {% endif %}
 {% endblock %}

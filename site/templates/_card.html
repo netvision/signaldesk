@@ -1,0 +1,21 @@
+{% macro card(s, enriched_map, tags_map) %}
+<a class="card" href="/story/{{ s.id }}">
+  <div class="card-meta">
+    <span class="chip chip-source">@{{ s.handle }}</span>
+    {% if s.id in enriched_map %}<span class="chip chip-verified">✔ fact-checked</span>{% endif %}
+    {% if s.media and s.media != 'text' %}<span class="chip chip-media">{{ s.media }}</span>{% endif %}
+    {% if s.views %}<span class="chip chip-views">{{ s.views }} views</span>{% endif %}
+  </div>
+  {% if tags_map.get(s.id, []) %}
+  <div class="card-tags">
+    {% for t in tags_map.get(s.id, []) %}<span class="chip chip-tag">{{ t }}</span>{% endfor %}
+  </div>
+  {% endif %}
+  <h2 class="card-headline">{{ s.headline }}</h2>
+  {% if s.summary_line %}<p class="card-summary">{{ s.summary_line }}</p>{% endif %}
+  <div class="card-foot">
+    {% if s.posted_at_ist %}<span class="card-when">{{ s.posted_at_ist }}</span>{% endif %}
+    <span class="card-cta">Read →</span>
+  </div>
+</a>
+{% endmacro %}

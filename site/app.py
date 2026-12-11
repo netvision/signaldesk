@@ -16,6 +16,7 @@ from markupsafe import Markup, escape
 
 import db
 import enrichment
+import tags
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SIGNALDESK_SECRET", "dev-only-secret")
@@ -38,6 +39,8 @@ def home():
         sources=db.list_sources(),
         total=db.count_stories(),
         enriched=enrichment.load_enrichments(),
+        tags=tags.load_tags(),
+        all_tags=tags.all_tags(),
     )
 
 
@@ -47,7 +50,24 @@ def story(sid):
     if not s:
         abort(404)
     enr = enrichment.get_enrichment(sid)
-    return render_template("story.html", story=s, enrichment=enr)
+    st_tags = tags.get_tags(sid)
+    return render_template("story.html", story=s, enrichment=enr, tags=st_tags)
+
+
+@app.get("/tag/<tag>")
+def tag(tag):
+    tag = tag.strip()
+    tag_map = tags.load_tags()
+    matching = [s for s in db.list_stories(limit=100) if tag in tag_map.get(s["id"], [])]
+    return render_template(
+        "tag.html",
+        tag=tag,
+        stories=matching,
+        tags=tag_map,
+        enriched=enrichment.load_enrichments(),
+        all_tags=tags.all_tags(),
+        total=len(matching),
+    )
 
 
 @app.get("/about")

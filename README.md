@@ -16,7 +16,7 @@ a short story per post (with web cross-check), and publishes them to the site.
    ▼
  pipeline/publish.py  ──POST /api/posts──▶  Flask + SQLite site  ← your Linode VPS
    ▼
- public website (/, /story/<id>, /about)
+ public website (/, /story/<id>, /tag/<tag>, /about)
 ```
 
 ## Repo layout
@@ -28,6 +28,8 @@ signaldesk/
 │   ├── app.py            Flask app (routes, /api/posts)
 │   ├── db.py             SQLite schema + helpers
 │   ├── enrichment.py     loads site/enrichments.json (fact-check data)
+│   ├── tags.py           loads site/tags.json (topic tags)
+│   ├── tags.json         topic tags per story id
 │   ├── enrichments.json  verified fact-check per story (see below)
 │   ├── templates/        Jinja2 templates
 │   ├── static/style.css  styling
@@ -58,6 +60,23 @@ links. Entries keyed by story `id`:
 
 Stories without an entry render as-is (channel body + the original caveat).
 The fact-check block is built from real sources only — no invented citations.
+
+## Topic tags (site/tags.json)
+
+Every published story is tagged with topic labels so it can be browsed by
+topic: `/tag/<tag>` lists the stories for that tag, story pages show tag
+chips (link to the tag page), and the home page has a "Browse by topic"
+strip with per-tag story counts. Tags live in `site/tags.json`, keyed by
+story `id` (plain JSON, no DB change):
+
+```json
+{"1": ["AI", "Markets"], "2": ["Markets"]}
+```
+
+The vocabulary is deliberately small (Markets · AI · Corporate · Energy ·
+Infrastructure · Defense · Finance · World · Auto · Science · Cybersecurity ·
+Entertainment · Society). Stories without an entry have no tags — same rule
+as enrichment: data-driven, not DB-backed.
 
 ## VPS deploy guide (Linode)
 
