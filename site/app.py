@@ -15,6 +15,7 @@ from flask import Flask, abort, jsonify, render_template, request
 from markupsafe import Markup, escape
 
 import db
+import enrichment
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SIGNALDESK_SECRET", "dev-only-secret")
@@ -32,7 +33,11 @@ def health():
 def home():
     stories = db.list_stories(limit=30)
     return render_template(
-        "home.html", stories=stories, sources=db.list_sources(), total=db.count_stories()
+        "home.html",
+        stories=stories,
+        sources=db.list_sources(),
+        total=db.count_stories(),
+        enriched=enrichment.load_enrichments(),
     )
 
 
@@ -41,7 +46,8 @@ def story(sid):
     s = db.get_story(sid)
     if not s:
         abort(404)
-    return render_template("story.html", story=s)
+    enr = enrichment.get_enrichment(sid)
+    return render_template("story.html", story=s, enrichment=enr)
 
 
 @app.get("/about")

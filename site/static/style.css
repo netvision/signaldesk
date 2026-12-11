@@ -139,3 +139,19 @@ body {
   .nav { gap: 12px; }
   .card-headline { font-size: 1.15rem; }
 }
+
+/* fact-check */
+.chip-verified { background: #dff0dc; color: #2f5f2a; font-weight: 700; }
+.story-factcheck {
+  margin-top: 26px; padding: 18px 20px; border: 1px solid var(--line);
+  border-left: 4px solid #2f5f2a; border-radius: 12px; background: #f6f9f3;
+}
+.story-factcheck h2 {
+  font-size: 1rem; letter-spacing: 0.04em; margin: 0 0 10px; text-transform: uppercase;
+  font-family: -apple-system, 'Segoe UI', sans-serif; color: #2f5f2a;
+}
+.story-factcheck > p { font-size: 0.98rem; line-height: 1.65; color: #2d3a2a; margin: 0; }
+.factcheck-sources { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.factcheck-sources li { font-size: 0.9rem; }
+.factcheck-sources a { color: #245f2e; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.factcheck-sources a:hover { color: #173f1e; }

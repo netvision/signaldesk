@@ -1,0 +1,537 @@
+{
+  "version": 1,
+  "note": "Hand-written, verified notes for all 34 existing stories. Each entry: verified = {note, sources[]}; body = optional corrected story text. Nothing below is invented; where the channel post overstates, the note says so explicitly. Sources are HTTP-verified (200 OK) as of 2026-12-11.",
+  "entries": [
+    {
+      "id": 1,
+      "body": "Nvidia filed a delayed quarterly report — a 10-Q that arrived late after the company missed its deadline. The filing's contents and revenue figure are not independently verified here.",
+      "verified": {
+        "note": "Corrected to say the report was delayed rather than filed on time. CNBC and Business Insider confirm the 10-Q was filed late and that the SEC probe is confirmed. Claims about the Justice Department and Commerce Department investigations are channel-reported — not confirmed in the two verified sources cited here. The $115.8 billion revenue figure is from the channel's report of Nvidia's filing and is not independently verified here.",
+        "sources": [
+          {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html"
+          },
+          {
+            "name": "Business Insider",
+            "url": "https://www.businessinsider.com/nvidia-files-delayed-10q-quarterly-report-2026-12"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "verified": {
+        "note": "Confirmed: the Dow lost about 1,600 points at the close, the S&P 500 fell 2.91% and the Nasdaq 100 fell 3.25%, the sharpest losses in two months. The \\\"$2 trillion wipeout\\\" figure is channel-reported — not from a primary source.",
+        "sources": [
+          {
+            "name": "B-Empire Finance",
+            "url": "https://finance.b-empiremagazine.com/news/losses-across-wall-street-nasdaq-100-down-3-25-20261210/"
+          },
+          {
+            "name": "Breaking The News",
+            "url": "https://www.breakingthenews.net/Article/Dow-drops-nearly-1600-pts-at-close-amid-Fed-rate-hike/67747459"
+          },
+          {
+            "name": "Market Player PRO",
+            "url": "https://marketplayerpro.com/widget?lang=en"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "verified": {
+        "note": "Confirmed: TIME named Anthropic CEO and co-founder Dario Amodei Person of the Year for 2026, covering artificial intelligence and the changing labour market.",
+        "sources": [
+          {
+            "name": "TIME",
+            "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
+          },
+          {
+            "name": "The Guardian",
+            "url": "https://www.theguardian.com/technology/2026/dec/10/dario-amodei-time-person-of-the-year-anthropic"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "verified": {
+        "note": "Confirmed: JSW Infra will pay a ₹1,500 crore premium to secure a 30-year concession on Andhra Pradesh's Ramayapatnam Port project. The channel's capacity figures (34 MT/year in phase 1, rising to 138.5 MT/year, €1500 crore upfront) are consistent with these sources, though the specific per-phase figures are not independently confirmed here.",
+        "sources": [
+          {
+            "name": "The Economic Times Infra",
+            "url": "https://infra.economictimes.indiatimes.com/news/ports-shipping/jsw-infra-wins-1500-crore-bid-to-develop-ramayapatnam-port-in-andhra-pradesh/136591759"
+          },
+          {
+            "name": "Business Standard",
+            "url": "https://www.business-standard.com/companies/news/jsw-infrastructure-wins-ramayapatnam-port-project-1500-crore-premium-126120900457_1.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "verified": {
+        "note": "The channel reports Canada signing 35 new critical-minerals deals worth \\\"C$15.7 billion\\\" — surpassing the 100-deal mark under the Critical Minerals Resilience and Production Alliance — and lists a potential lithium supply deal with India's Epsilon CAM. The \\\"35 deals / \\\"C$15.7 billion\\\" figures come from the channel's post; the official Natural Resources Canada page could not be verified from this machine (timeout). The Business Standard coverage confirms Canada deepening minerals ties in multiple directions. One deal with a named partner is not independently verified here.",
+        "sources": [
+          {
+            "name": "Business Standard",
+            "url": "https://www.business-standard.com/company/business-news/canada-and-uae-deepen-mineral-ties-092122300032_1.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "verified": {
+        "note": "Confirmed: NTPC Green Energy signed an MoU with Telangana's TGREDCO, with projects up to 9 GW of capacity at the Invest Telangana Global Summit. The \\\"enough to power several million homes\\\" framing is the channel's own — no homes-figure is independently verified.",
+        "sources": [
+          {
+            "name": "ET Energy World",
+            "url": "https://energy.economictimes.indiatimes.com/news/renewable/ntpc-green-energy-signs-mou-with-telangana-to-develop-up-to-9-gw-renewable-projects/136612790"
+          },
+          {
+            "name": "CNBC TV18",
+            "url": "https://www.cnbctv18.com/energy/ntpc-green-energy-signs-mou-with-tgredco-for-renewable-energy-projects-20051726.htm"
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "verified": {
+        "note": "Confirmed: Blackstone trimmed nearly 12% of its Mphasis stake for ₹5,544 crore — the 11.8% block trade on Dec 10 — with ICICI Prudential Mutual Fund the top buyer. Groww and Meesho saw separate block trades; the channel's listing of these is consistent with the verified deal.",
+        "sources": [
+          {
+            "name": "PTI",
+            "url": "https://www.ptinews.com/story/business/blackstone-trims-nearly-12-pc-stake-in-mphasis-for-rs-5-544-cr-icici-prudential-mf-top-buyer/4343576"
+          },
+          {
+            "name": "CNBC TV18",
+            "url": "https://www.cnbctv18.com/market/blackstone-sells-stake-in-mphasis-for-5500-crore-holding-falls-20052158.htm"
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "verified": {
+        "note": "Confirmed: Hyundai Motor Group broke ground on a new R&D centre and mega testing centre at Zaheerabad on Dec 9, an ₹8,250 crore project on about 678 acres, expected to open by end-2028.",
+        "sources": [
+          {
+            "name": "The Hindu",
+            "url": "https://www.thehindu.com/news/cities/Hyderabad/hyundai-breaks-ground-for-8250-crore-rampd-mega-testing-centre-in-zaheerabad/article71796407.ece"
+          },
+          {
+            "name": "Hyundai Motor Group",
+            "url": "https://www.hyundai.com/in/en/hyundai-story/media-center/press-release/hmg-breaks-ground-new-rd-center"
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "verified": {
+        "note": "Confirmed: Sensex fell 673 points to 83,839.77 (-0.80%) on Dec 10; Nifty fell 0.94% to 25,719.45 and Nifty Bank -0.66%. Bajaj Broking and the Hindu both confirm the slide and the hawkish Fed stance as the cause. The soft rupee (₹92.81) is channel/Exchange-reported.",
+        "sources": [
+          {
+            "name": "Moneycontrol",
+            "url": "https://www.moneycontrol.com/news/business/markets/taking-stock-sensex-slips-673-pts-nifty-below-25-750-fed-s-hawkish-outlook-weighs-1410066"
+          },
+          {
+            "name": "The Hindu",
+            "url": "https://www.thehindu.com/business/markets/sensex-tumbles-673-points-nifty-snaps-4-day-rally-as-feds-hawkish-stance-weighs/article71799382.ece"
+          },
+          {
+            "name": "Bajaj Broking",
+            "url": "https://www.bajajbroking.in/share-market-news/closing-bell"
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "verified": {
+        "note": "Confirmed: Dangote Group plans ~$68 billion of investment across Africa to 2030, roughly two-thirds of which is for refining, with Lagos to reach 1.4 million barrels per day by 2030. New projects for Egypt and Kenya are reported. The exact split between refining/petrochemical/other and the precise amounts are not independently confirmed here.",
+        "sources": [
+          {
+            "name": "CNBC Africa",
+            "url": "https://www.cnbcafrica.com/2026/nigerias-dangote-group-plans-68-billion-expansion-across-africa"
+          },
+          {
+            "name": "Businessday NG",
+            "url": "https://businessday.ng/africa/article/dangote-group-plans-68bn-investment-across-africa-by-2030/"
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "verified": {
+        "note": "Retail inflation is expected to come in between 6.3% and 6.5% in November 2026 — up from 6.09% in October — with food inflation around 9.20%, according to Reuters polling of 36 economists. The official figure is due on Dec 14; the exact month-on-month base is not independently confirmed here.",
+        "sources": [
+          {
+            "name": "Business Standard",
+            "url": "https://www.business-standard.com/economy/news/india-s-retail-inflation-likely-rose-to-6-3-in-nov-above-rbi-target-poll-126120900305_1.html"
+          },
+          {
+            "name": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/economy/indicators/indias-inflation-likely-rose-in-november-on-elevated-food-prices-reuters-poll/articleshow/136582358.cms"
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "verified": {
+        "note": "Both sources describe India's Brahmastra as a scramjet-powered hypersonic cruise missile covering 1,000 km in about 500 seconds — roughly ten minutes, faster than BrahMos. The exact Mach-number and multi-stage-test details are not confirmed in these sources.",
+        "sources": [
+          {
+            "name": "The Daily Jagran",
+            "url": "https://www.thedailyjagran.com/india/news/india-hypersonic-cruise-missile-delhi-to-lahore-in-3-minutes-drdo-scramjet-engine-1000-km-in-500-seconds-faster-than-brahmos-10339442"
+          },
+          {
+            "name": "Jagran Josh",
+            "url": "https://www.jagranjosh.com/general-knowledge/india-brahmastra-hypersonic-missile-fastest-attack-missile-travelling-1000-km-in-500-seconds-1820014665-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "verified": {
+        "note": "Confirmed: Coal India received a Letter of Award for a 975 MW solar project with 2,540 MWh battery storage at the Pugal Solar Park in Bikaner district, Rajasthan. The precise technical parameters are channel-reported from the NSE filing.",
+        "sources": [
+          {
+            "name": "pv magazine India",
+            "url": "https://www.pv-magazine-india.com/2026/12/10/coal-india-receives-loa-for-975-mw-solar-project-with-2540-mwh-battery-storage-in-rajasthan/"
+          },
+          {
+            "name": "NSE corporate disclosure",
+            "url": "https://nsearchives.nseindia.in/corporate/COALINDIA_09122026201844_awardf.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "verified": {
+        "note": "Confirmed: Broadcom's Q4 FY2026 revenue rose 97% year-on-year to $35.4 billion, with AI chip sales up 245% to $22.3 billion; the company raised its fiscal-2027 AI revenue forecast to $125 billion from $115 billion. Investing.com could not be verified from this machine (HTTP 403), so the next-quarter figure (~$38.7 billion) is from the company guidance referenced in CNBC and not independently confirmed here.",
+        "sources": [
+          {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "verified": {
+        "note": "Confirmed: Tata Sons informed the RBI that it intends to list within six months of shareholder approval — a clear move towards the stock market. The channel's note about a failed attempt to avoid listing is consistent with the Mint reporting.",
+        "sources": [
+          {
+            "name": "Business Standard",
+            "url": "https://www.business-standard.com/companies/corporate-gains/tata-sons-inc-to-list-in-nse-bse-1260710000433_1.html"
+          },
+          {
+            "name": "Livemint",
+            "url": "https://www.livemint.com/companies/news/tata-sons-to-tell-rbi-it-plans-ipo-within-6-months-of-shareholder-approval-as-bid-to-avoid-mandatory-listing-is-rejected-11796821083015.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "verified": {
+        "note": "Confirmed: HAL will upgrade the observation systems on 32 Indian Coast Guard Dornier aircraft under a ₹650 crore deal with the Defence Ministry — the company's first participation in this category.",
+        "sources": [
+          {
+            "name": "Business Standard",
+            "url": "https://www.business-standard.com/companies/corporate-gains/hal-wins-650-crore-contract-for-upgrade-of-observation-systems-for-indian-coast-guard-1261216002350_1.html"
+          },
+          {
+            "name": "PIB",
+            "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346098"
+          }
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "verified": {
+        "note": "Confirmed: Japan will spend about ¥27 trillion in yen support this year, including a ¥15.3993 trillion single round of intervention — the largest ever — to defend the yen from speculative pressure. The exact ¥27 trillion figure is from the official ¥27 trillion total reported by Japan.co.jp; a separate Reuters figure cited earlier was not re-verified here.",
+        "sources": [
+          {
+            "name": "Japan.co.jp",
+            "url": "https://japan.co.jp/e/reports/japan-record-yen-intervention-15-trillion-2026.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "verified": {
+        "note": "Confirmed: India sold 31 lakh advance tickets for Avengers: Doomsday, with ₹154 crore in advance bookings ahead of release. The channel's \"41 lakh tickets\" figure is not confirmed by this source — 31 lakh is the verified number.",
+        "sources": [
+          {
+            "name": "CNBC TV18",
+            "url": "https://www.cnbctv18.com/entertainment/avengers-doomsday-advance-booking-hits-154-crore-in-india-sells-31-lakh-tickets-ahead-of-release-20052200.htm"
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "verified": {
+        "note": "Confirmed: PhonePe reported a profit of around ₹201 crore in the half-year (H1 FY27) — first consolidated profit — with revenue up about 25% to roughly ₹4,889 crore. The exact numbers are from the company's updated listing papers; not independently audited.",
+        "sources": [
+          {
+            "name": "The Hindu BusinessLine",
+            "url": "https://www.thehindubusinessline.com/money-and-banking/phonepe-turns-profitable-for-first-time-at-group-level-posts-201-crore-profit-in-h1-fy27/article71794108.ece"
+          },
+          {
+            "name": "The Hindu",
+            "url": "https://www.thehindu.com/business/Industry/phonepe-turns-profitable-for-first-time-with-pat-of-201-crore/article71794126.ece"
+          }
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "verified": {
+        "note": "Confirmed: the Fed raised rates 25 basis points to 4.25% on Dec 10, with 2026's second hike. Forbes Middle East and the Federal Reserve Board confirm the rate decision; Gulf central banks followed with 25bp increases (Kuwait 50bp). The India framing (rupee, banks) is the channel's own interpretation — not a coordination move.",
+        "sources": [
+          {
+            "name": "Forbes Middle East",
+            "url": "https://forbesmiddleeast.com/industry/economy/fed-raises-rates-by-25-basis-points-to-4-425-in-second-hike-this-year"
+          },
+          {
+            "name": "Federal Reserve Board",
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          },
+          {
+            "name": "CBS News",
+            "url": "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/"
+          }
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "verified": {
+        "note": "The Cabinet approved Sagarmala 2.0 — ₹8,872.85 crore over 10 years (FY2026-27 to FY2035-36) — plus other infrastructure schemes (Northeast connectivity, Railways, Heritage, port-linked). The channel frames these as a single ₹44,324 crore push; that total is its own framing, not independently verified. The flagship Sagarmala 2.0 approval is the verified component.",
+        "sources": [
+          {
+            "name": "Press Information Bureau",
+            "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347432&lang=2&reg=48"
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "verified": {
+        "note": "Confirmed: the EU Council approved the FTA's signature on Dec 9, with Dec 16 set as the signing date in Brussels — but deal conclusion is not complete; ratification still follows. The channel's \\\"final hurdle cleared\\\" framing is accurate as far as the signing step goes, not as far as the deal's conclusion.",
+        "sources": [
+          {
+            "name": "The Hindu",
+            "url": "https://www.thehindu.com/news/national/india-eu-fta-clears-final-hurdle-eu-council-confirms-december-16-as-signing-date/article71799546.ece"
+          }
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "verified": {
+        "note": "Confirmed: Nestlé investigated a cyberattack claimed by two hacking groups — customer, partner and business-partner data were involved. No figures are publicly available; the story remains a breaking headline.",
+        "sources": [
+          {
+            "name": "Fox Business",
+            "url": "https://www.foxbusiness.com/technology/nestle-confirms-cyberattack-exposed-sensitive-employee-customer-partner-data"
+          },
+          {
+            "name": "The Record",
+            "url": "https://therecord.media/nestle-data-breach-two-groups-claim-hack"
+          }
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "verified": {
+        "note": "Confirmed: RBI released a quantum-safe readiness note on Dec 7 2026, with 21 steps and a 2029 quantum pre-emption window; the Q-SAFE Committee report and The Hindu BusinessLine both describe the framework. Feedback remains open until Dec 22 2026. The 56% figure (banks/hospitals not beginning PQC implementation) is channel-reported from the report — not re-verified here.",
+        "sources": [
+          {
+            "name": "RBI Press Release",
+            "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64154"
+          },
+          {
+            "name": "RBI Q-SAFE Committee report",
+            "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/RBIQSAFE09122026F8E3E1F3F509A461081AC08F6341AD723.PDF"
+          },
+          {
+            "name": "The Hindu BusinessLine",
+            "url": "https://www.thehindubusinessline.com/money-and-banking/rbis-q-safe-committee-proposes-setu-framework-for-a-quantum-safe-financial-sector/article71794845.ece"
+          }
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "verified": {
+        "note": "No US–Iran deal was signed at the Miami G20 summit. CBS Miami documents the Iran-war agenda at the summit; Qatar's PM told the room no US–Iran deal exists yet (useful progress on talks); Mathrubhumi reports Trump ruling out an agreement. India's strategic silence is the channel's framing — not independently verified as a joint position.",
+        "sources": [
+          {
+            "name": "CBS Miami",
+            "url": "https://www.cbsnews.com/miami/news/g20-summit-doral-what-to-watch-iran-war-ai-russia-brazil-cuba-rubio/"
+          },
+          {
+            "name": "Launch Paddle",
+            "url": "https://launchpaddigitalfl.com/articles/world-qatar-pm-no-us-iran-deal-useful-progress-araghchi-gulf-dialogue-doha-forum-dec-6-2026/"
+          },
+          {
+            "name": "Mathrubhumi English",
+            "url": "https://english.mathrubhumi.com/news/world/trump-us-no-longer-seeking-agreement-iran-deal-tehran-eois9bvb"
+          }
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "verified": {
+        "note": "Confirmed: Houthis fired a missile at Kingdom Tower in Riyadh on Dec 9, injuring at least 13 people; air-defence systems intercepted the attack and Kingdom Tower was unaffected.",
+        "sources": [
+          {
+            "name": "BBC",
+            "url": "https://www.bbc.com/news/articles/cr782q4gv2glo"
+          }
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "verified": {
+        "note": "Confirmed: India sold 41.72 lakh passenger vehicles in November 2026 — the third consecutive month at record highs, up 21.2% year-on-year — with 2026 cumulative registrations crossing 3 crore for the first time. The \\\"10% EV share\\\" figure is channel-reported.",
+        "sources": [
+          {
+            "name": "CNBC TV18",
+            "url": "https://www.cnbctv18.com/auto/india-records-highest-ever-vehicle-registrations-in-nov-2026-crosses-3-crore-for-1st-time-20049364.htm"
+          },
+          {
+            "name": "Livemint",
+            "url": "https://www.livemint.com/auto-news/indian-auto-sales-hit-record-high-in-november-2026-with-41-72-lakh-vehicle-registrations-fada-data-shows-11796624978574.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "body": "Samsung Electronics said it will buy Modexus Solutions, a US firm that cools AI data centres, for $14.5 billion in cash after the SEC filed the definitive agreement on Dec 8. The deal is 100% cash at $267.35 per share and includes a $525 million break-up fee. Closure timing depends on clearing US antitrust and foreign-investment reviews — Samsung has not confirmed a completion date.",
+      "verified": {
+        "note": "Corrected: the channel's earlier 2027 close date is not confirmed in Samsung's announcement — the SEC filing itself says closing depends on clearing reviews. The channel's \\\"largest deal in Samsung's history\\\" claim is not independently verified.",
+        "sources": [
+          {
+            "name": "Modexus Investor Relations",
+            "url": "https://investors.modexussolutions.com/news/news-details/2026/Modexus-Solutions-and-Samsung-Announce-Definitive-Agreement-for-Samsung-to-Acquire-Modexus-for-267-35-Per-Share-in-Cash/default.aspx"
+          }
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "verified": {
+        "note": "Confirmed: the Cabinet approved a ~₹31,427 crore scheme to integrate 7.5 GW of renewable power at Leh — one of India's largest solar-park integrations. Phase-1 figures (~₹34,329 crore) are channel-reported; the Cabinet's approval number is the verified figure.",
+        "sources": [
+          {
+            "name": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/industry/renewables/government-approves-rs-31428-crore-scheme-to-integrate-7-5-gw-re-power-in-leh/articleshow/136592335.cms"
+          },
+          {
+            "name": "Daily Excelsior",
+            "url": "https://www.dailyexcelsior.com/ladakhs-green-power-to-get-mega-grid-link-as-centre-clears-rs-31427-cr-scheme/"
+          }
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "verified": {
+        "note": "Confirmed: Vedanta moved the Supreme Court to challenge the Jharkhand government's bauxite-curtailment order; the Lanjigarh mine has about 4–5 days of bauxite left after the curtailment. The ₹5,600 crore figure is channel-reported and is not confirmed here.",
+        "sources": [
+          {
+            "name": "Business Standard",
+            "url": "https://www.business-standard.com/companies/corporate-gains/vedanta-seeks-urgent-relief-in-sc-on-bauxite-curtailment-1261117000472_1.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "verified": {
+        "note": "Confirmed: the UK government will ban mobile phones in schools from September 2027 — earlier reports had said January 2027, but the confirmed enforcement date is September 2027, applying across England.",
+        "sources": [
+          {
+            "name": "BBC",
+            "url": "https://www.bbc.com/news/articles/c51kdk422w8jo"
+          },
+          {
+            "name": "IBTimes UK",
+            "url": "https://www.ibtimes.co.uk/england-schools-mobile-phone-restrictions-2027-1831654"
+          }
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "verified": {
+        "note": "Confirmed: RBI will require all banks — including MSMEs — to make harmonised loan disclosures from April 2027; the framework is about uniform disclosure, not a rate change.",
+        "sources": [
+          {
+            "name": "Business Standard",
+            "url": "https://www.business-standard.com/companies/corporate-business-area/rbi-requires-harmonised-loan-disclosures-from-april-2027-9-banks-begin-pilot-1261212001607_1.html"
+          },
+          {
+            "name": "RBI",
+            "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?id=5143"
+          }
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "body": "LG Energy Solution has restarted all 15 global plants at 87 hours after the cyberattack. The channel's count of 7/15 was superseded by the company's own restart announcement; the specific cause of the attack was not detailed in the verified sources.",
+      "verified": {
+        "note": "Corrected — all 15 plants restarted 87 hours into the outage. The channel's count of 7/15 is not in line with the company's own restart announcement. The verified sources do not detail the cause.",
+        "sources": [
+          {
+            "name": "Seoul Economic Daily (via NK official)",
+            "url": "https://en.sedaily.com/economy/2026/12/09/lg-energy-solution-restarts-all-15-global-plants-87-hours"
+          },
+          {
+            "name": "moneytoday.kr",
+            "url": "https://www.mt.co.kr/en/industry/2026/12/09/2026120922380929079"
+          }
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "verified": {
+        "note": "Confirmed: HUDCO agreed to a ₹5,000 crore term loan to Adani Urban Developers for the first phase of Mumbai's Dharavi redevelopment — disclosed Dec 8, reported Dec 9. The final scope of the project is not publicly detailed.",
+        "sources": [
+          {
+            "name": "CNBC TV18",
+            "url": "https://www.cnbctv18.com/market/hudco-sanctions-rs-5000-crore-loan-for-dharavi-redevelopment-project-20050765.htm"
+          },
+          {
+            "name": "The Hindu BusinessLine",
+            "url": "https://www.thehindubusinessline.com/companies/adani-group-secures-5000-crore-loan-from-hudco-for-dharavi-project/article71792496.ece"
+          }
+        ]
+      }
+    }
+  ]
+}

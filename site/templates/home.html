@@ -15,6 +15,7 @@
     <a class="card" href="/story/{{ s.id }}">
       <div class="card-meta">
         <span class="chip chip-source">@{{ s.handle }}</span>
+        {% if s.id in enriched %}<span class="chip chip-verified">✔ fact-checked</span>{% endif %}
         {% if s.media and s.media != 'text' %}<span class="chip chip-media">{{ s.media }}</span>{% endif %}
         {% if s.views %}<span class="chip chip-views">{{ s.views }} views</span>{% endif %}
       </div>

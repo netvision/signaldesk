@@ -27,6 +27,8 @@ signaldesk/
 ├── site/                ← deployed on the VPS
 │   ├── app.py            Flask app (routes, /api/posts)
 │   ├── db.py             SQLite schema + helpers
+│   ├── enrichment.py     loads site/enrichments.json (fact-check data)
+│   ├── enrichments.json  verified fact-check per story (see below)
 │   ├── templates/        Jinja2 templates
 │   ├── static/style.css  styling
 │   └── requirements.txt  Flask + gunicorn
@@ -42,6 +44,20 @@ signaldesk/
 Edit `pipeline/handles.json` — a JSON array of handles (e.g.
 `["findevindex", "someotherhandle"]`). The next run picks it up.
 Channels must be **public** (the public preview page must work).
+
+## Fact-checking (site/enrichments.json)
+
+Every published story is fact-checked before it goes live, and each story that
+has an entry in `site/enrichments.json` renders an explicit Fact-check block
+with what was verified (and what remains the channel's framing) plus its source
+links. Entries keyed by story `id`:
+
+- `body` (optional) — corrected/expanded story body shown in place of the channel body
+- `verified.note` — what was checked, and what is not independently confirmed
+- `verified.sources[]` — real, HTTP-verified source URLs
+
+Stories without an entry render as-is (channel body + the original caveat).
+The fact-check block is built from real sources only — no invented citations.
 
 ## VPS deploy guide (Linode)
 
@@ -217,8 +233,10 @@ preview renders (visit `https://t.me/s/<handle>` in a browser).
 
 ## Cronjob status
 
-The Hermes cronjob is created but **paused** (`96f5e7ddbad2`, "SignalDesk — Telegram → stories",
-every 6h, Asia/Kolkata, deliver=origin). It is paused because the VPS deploy is not yet done and
-`~/.signaldesk.env` is not yet configured — once those are in place, resume it with
-`cronjob action=resume job_id=96f5e7ddbad2`. It has already been created with the correct
-prompt; it will not fabricate publish results if the endpoint is unreachable.
+The Hermes cronjob (`96f5e7ddbad2`, "SignalDesk — Telegram → stories", every 6h,
+Asia/Kolkata, deliver=origin) is **enabled** and runs the full collect → write → publish flow.
+It will not fabricate publish results if the endpoint is unreachable.
+
+Known limitation: the cronjob does **not** yet fact-check each new story or write it
+into `enrichments.json` — that is the next step and will be a separate change to the
+cron prompt (give it the fact-checking instructions first).

@@ -12,7 +12,20 @@
       {% if story.posted_at_ist %}<span>{{ story.posted_at_ist }}</span> · {% endif %}
       <span>published {{ story.created_at[:16] }}</span>
     </div>
-    <div class="story-body">{{ story.body | paras }}</div>
+    <div class="story-body">{{ (enrichment.body if enrichment and enrichment.body else story.body) | paras }}</div>
+    {% if enrichment %}
+    <section class="story-factcheck" aria-label="Fact-check">
+      <h2>🔍 Fact-check — from independent sources</h2>
+      <p>{{ enrichment.verified.note }}</p>
+      {% if enrichment.verified.sources %}
+      <ul class="factcheck-sources">
+        {% for s in enrichment.verified.sources %}
+        <li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.name }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+    {% endif %}
     <div class="story-actions">
       <a class="btn btn-primary" href="{{ story.source_url }}" target="_blank" rel="noopener noreferrer">
         Read original on @{{ story.handle }} ↗
@@ -20,8 +33,11 @@
       <a class="btn" href="/">← All stories</a>
     </div>
     <p class="story-caveat">
-      Story is a re-wording of the channel's post. The channel is an opinion-leaning source;
-      claims above are its framing, not independently verified facts.
+      {% if enrichment %}
+      Story is a re-wording of the channel's post. Claims above are fact-checked against independent sources — see the Fact-check block. Anything beyond the fact-check above is the channel's framing, not verified facts.
+      {% else %}
+      Story is a re-wording of the channel's post. The channel is an opinion-leaning source; claims above are its framing, not independently verified facts.
+      {% endif %}
     </p>
   </article>
 {% endblock %}
