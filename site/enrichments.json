@@ -532,6 +532,200 @@
           }
         ]
       }
+    },
+    {
+      "id": 70,
+      "verified": {
+        "note": "Confirmed: Nikkei fell 3.8% to 57,564.61 (Kyodo/AP), Kospi fell 5.4% to 5,064.32, Taiwan's Taiex fell 5.3%, and Samsung/SK Hynix slumped; AP/Reuters describe the AI/infrastructure-funding worry and inflation-driven Fed concern as the drivers. India's +0.9% rise is corroborated by the same news cycle (market snapshot story id 76); the specific ~0.9% figure is not in those cited sources.",
+        "sources": [
+          {
+            "name": "NBC News (AP)",
+            "url": "https://www.nbcnews.com/world/asia/market-sell-asia-anxiety-grows-inflation-report-ai-rcna614033"
+          },
+          {
+            "name": "Sharecast",
+            "url": "https://www.sharecast.com/news/market-report-asia/asia-markets-nikkei-225-kospi-hang-seng-ai-stocks-samsung-electronics-us-inflation-federal-reserve--24446548.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 71,
+      "verified": {
+        "note": "Confirmed against RBI preliminary BoP data (PR1694): October current account deficit narrowed to $18.9B from $20.0B a year ago; October exports $50.4B (vs $34.4B); overall April-October balance of payments surplus $45.7B (vs $16.3B deficit last year), driven by services and NRI deposits (NRI banking deposits $126.3B Apr-Oct 2026 vs $8.4B last year). Note: Apr-Oct CAD widened to $44.5B from $42.7B last year (Business Standard) — the channel's headline framing is month-specific, not an Apr-Oct improvement.",
+        "sources": [
+          {
+            "name": "Reserve Bank of India (Press Release 2026-2027/1694)",
+            "url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR169417A03A1A2EC44B899744C420536A7E39.PDF"
+          },
+          {
+            "name": "Business Standard",
+            "url": "https://www.business-standard.com/economy/news/india-s-current-account-deficit-narrows-to-18-9-bn-in-october-rbi-data-126121001145_1.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "verified": {
+        "note": "Confirmed: 24-carat gold fell Rs 3,980 to Rs 1,27,200 per 10g (-3.03%) and 22-carat fell Rs 3,650 to Rs 1,16,600 per 10g (-3.04%); Kalyan Jewellers dropped 4.55%. Not verified here: world-gold -3%+ framing (the cited AP/oil-linked coverage attributes the >3% fall to oil, not gold), the ~35%-below-January-peak figure, 'worst year since 2013', and PC Jeweller ~-6%.",
+        "sources": [
+          {
+            "name": "5paisa",
+            "url": "https://www.5paisa.com/commodity-trading/gold-rate-today"
+          },
+          {
+            "name": "HDFC SKY",
+            "url": "https://hdfcsky.com/news/gold-rate-today-11-december-2026-check-gold-price-of-24k-22k-18k-in-mumbai-kolkata-delhi-other-indian-cities-as-24k-rate-falls-rs3980-per-10-gm"
+          }
+        ]
+      }
+    },
+    {
+      "id": 73,
+      "verified": {
+        "note": "Confirmed: Knesset voted 58-50 (11 abstaining) for Gadi Eisenkot's coalition; Eisenkot, a former army chief, was sworn in as prime minister; Netanyahu lost the 15th ministry. NOT verified: the 18-month Hamas-rule-end promise, the 'break up its armed wing' claim, and the Palestinian-state rejection — not found in Reuters/AP/CBS/WaPo. Note: the coalition lacks a majority (61 needed; 58 in favour).",
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/3fec1b0a85a0/world/middle-east/israeli-parliament-vote-new-government-pushing-netanyahu-office-2026-12-10/"
+          },
+          {
+            "name": "AP",
+            "url": "https://apnews.com/article/israel-eisenkot-government-knesset-vote-netanyahu-8058feabbbbea403437d9d1872545ffa"
+          }
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "verified": {
+        "note": "Confirmed: Sun Pharma completed the acquisition of Organon on 2026-12-11; all-cash deal at $14.00/share; Organon became a wholly owned subsidiary and will be delisted from the NYSE; transaction announced April 26, 2026 (~$11.75B per Business Standard); the combined entity has presence across 150 countries (Business Standard; Organon press release).",
+        "sources": [
+          {
+            "name": "Organon (press release)",
+            "url": "https://www.organon.com/news/sun-pharma-completes-acquisition-of-organon-creating-a-top-25-global-pharmaceutical-company/"
+          },
+          {
+            "name": "Business Standard",
+            "url": "https://www.business-standard.com/companies/news/sun-pharma-completes-11-75-bn-organon-buyout-focus-shifts-to-integration-126121101150_1.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 75,
+      "body": "Per the channel, on Friday Brent crude fell about 5-6% to its lowest since August (~$84.9/bbl; US crude about $77), with Middle East tension reportedly easing. Independent coverage (Sharecast, Dec 11) reports Brent down 4.6% to $86.06/bbl. The exact $84.9 Brent and $77 US crude figures are not confirmed here. The IEA's December 2026 Oil Market Report says the oil market looks set to be in surplus for both 4Q26 and 2027; no source confirms the channel's '2.5M bpd' surplus figure.",
+      "verified": {
+        "note": "Confirmed: Brent fell sharply on Friday, December 11 - Sharecast reports Brent down 4.6% to $86.06/bbl; NBC/AP describe oil prices falling on the day. IEA Dec 2026 report: global oil demand set to fall 2.7 mb/d in 4Q26 and 2026 as a whole; 2027 supply projected at 106.9 mb/d (revised down 1.3 mb/d), ~5.6 mb/d above the 2026 average; market expected to be in surplus for 4Q26 and 2027. NOT confirmed: the channel's exact $84.9 Brent and $77 US crude (channel figures; Sharecast reports $86.06); the 'surplus fell to 2.5M bpd' figure (no source confirms this exact number); the 'Middle East tension eased' framing (channel-reported).",
+        "sources": [
+          {
+            "name": "Sharecast",
+            "url": "https://www.sharecast.com/news/market-report-asia/asia-markets-nikkei-225-kospi-hang-seng-ai-stocks-samsung-electronics-us-inflation-federal-reserve--24446548.html"
+          },
+          {
+            "name": "IEA (Oil Market Report, Dec 2026)",
+            "url": "https://www.iea.org/reports/oil-market-report-december-2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "body": "Per the channel, Indian shares rose Friday even as most Asian markets fell: BSE Sensex closed at 84,605.19 (+765.42, +0.91%); Nifty 50 closed at 25,921.80 (+202.35, +0.79%); Nifty Bank at 64,552.90 (+1.07%); USD/INR at ~Rs 92.38 (rupee stronger ~0.39%). Asian closes cited in the channel: Nikkei 225 57,564.61 (-3.8%), KOSPI 5,064.32 (-5.4%), Hang Seng 26,505.36 (-1.57%), Shanghai Composite 4,001.88 (-1.28%). Independent coverage (NBC/AP) reports Hang Seng at ~22,211 (-1.0%) and Shanghai Composite at ~3,629 (-0.7%).",
+      "verified": {
+        "note": "Confirmed: Sensex 84,605.19 (+765.42, +0.91%) and Nifty 25,921.80 (+202.35, +0.79%) per Moneycontrol; Nikkei 57,564.61 and KOSPI 5,064.32 per NBC/AP. NOT verified here: Nifty Bank 64,552.90 (+1.07%), USD/INR Rs 92.38, rupee +0.39% — channel-reported. IMPORTANT MISMATCH: channel's Hang Seng 26,505.36 (-1.57%) and Shanghai 4,001.88 (-1.28%) do not match AP/NBC's 22,211.11 (-1.0%) and 3,629.10 (-0.7%); corrected.",
+        "sources": [
+          {
+            "name": "Moneycontrol",
+            "url": "https://www.moneycontrol.com/news/business/markets/taking-stock-sensex-rallies-766-pts-nifty-above-25-900-as-auto-banking-stocks-lead-recovery-14101825.html"
+          },
+          {
+            "name": "NBC News (AP)",
+            "url": "https://www.nbcnews.com/world/asia/market-sell-asia-anxiety-grows-inflation-report-ai-rcna614033"
+          }
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "verified": {
+        "note": "Confirmed via Infineon/CUMI press release and BSE filing: $141M capex over 5 years (India's largest SiC substrate wafer facility), built/owned/operated by CUMI, Infineon key customer and technology partner; cost funded by equity/subsidies/debt; Infineon licence fee €7M in tranches plus sales-linked royalties; ISM 2.0 submission. Not independently re-confirmed here: the 'application' (ISM 2.0 submission) status as of today — the press release and BSE filing affirm submission.",
+        "sources": [
+          {
+            "name": "Infineon/CUMI press release",
+            "url": "https://www.infineon.com/press-release/2026/infpr202612-040"
+          },
+          {
+            "name": "BSE filing (Carborundum Universal)",
+            "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/480f0bde-8866-49d5-b0ca-da3c13333288.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": 78,
+      "verified": {
+        "note": "Confirmed: Klingner resigned from Google after 14 years (mostly Google Translate); he says Google broke the 2018 Lethal Autonomous Weapons Pledge ('we will neither participate in nor support the development, manufacture, trade, or use of lethal autonomous weapons'), personally signed by him, Jeff Dean, Demis Hassabis and Google DeepMind; Google's 2025 principles contain no weapons prohibition; Google signed a Pentagon contract earlier this year. Google's spokesperson: 'we remain committed to the private and public sector consensus that AI should not be used for autonomous weapons without appropriate human oversight.' The channel's phrasing ('says Google signed a deal with the Pentagon that lets its AI be used in weapons without any limits') is a claim by Klingner, not an established fact.",
+        "sources": [
+          {
+            "name": "Why I Left Google (Klingner)",
+            "url": "https://whyileftgoogle.ai/"
+          },
+          {
+            "name": "Business Insider",
+            "url": "https://www.businessinsider.com/google-resignation-jeff-klingner-ai-rsi-2026-12"
+          }
+        ]
+      }
+    },
+    {
+      "id": 79,
+      "verified": {
+        "note": "Confirmed: Gates told CNBC (Andrew Ross Sorkin, Dec 11, 2026) that 'in the next year we're going to have cyberattacks happening every week'; he also recommends AI regulation; DoorDash, Nestle and NRG Energy listed among December incidents.",
+        "sources": [
+          {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/11/bill-gates-cyberattacks-warning.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": 80,
+      "verified": {
+        "note": "Confirmed: Peak XV Partners Investments V and Elevation Capital V each sold 3.5 crore Meesho shares at Rs 266.51 apiece (~Rs 932.79 crore each, ~Rs 1,865.57 crore total) — ~7 crore shares (~1.5% stake), with Goldman Sachs among the buyers (also Societe Generale ~1.35 crore shares ~Rs 359 crore; BNP Paribas ~79.34 lakh shares ~Rs 211 crore). Meesho is now ~140% above its December 2025 IPO price.",
+        "sources": [
+          {
+            "name": "Economic Times",
+            "url": "https://economictimes.indiatimes.com/markets/stocks/news/peak-xv-elevation-capital-sell-meesho-shares-worth-rs-1866-crore-goldman-sachs-among-buyers/articleshow/136631959.cms"
+          }
+        ]
+      }
+    },
+    {
+      "id": 81,
+      "verified": {
+        "note": "Confirmed: Trump said US and China will extend the truce set to expire Jan 10; Xi and Trump will meet at the G20 in Doral, Florida, Monday/Tuesday this week; Trump cited Chinese promises to buy more US soybeans; the extension is the truce from June 2025 (two-month extension agreed in the lead-up to Xi's September visit). Note the channel's phrasing 'past 10 January 2027' matches AP's wording.",
+        "sources": [
+          {
+            "name": "AP",
+            "url": "https://apnews.com/article/trump-xi-china-trade-truce-c394aae6a241168badf116362542fccc"
+          }
+        ]
+      }
+    },
+    {
+      "id": 82,
+      "verified": {
+        "note": "Confirmed: Agfa-Gevaert signed a multi-year global IT transformation agreement with TCS on Dec 10, 2026; TCS will support cloud, enterprise applications, digital workplace and IT support across 85+ sites worldwide, leveraging Cognix Platform, OneEngine and a unified AI-powered observability framework, moving Agfa toward predictive/self-healing operations. Note: deal size ($45-55M over 5 years per UnearthInsight) is an analyst estimate, not disclosed by TCS — channel did not claim a size.",
+        "sources": [
+          {
+            "name": "Agfa press release",
+            "url": "https://www.agfa.com/corporate/news-item/agfa-selects-tcs-to-support-the-ai-led-transformation-of-its-global-it-operations/"
+          }
+        ]
+      }
     }
   ]
 }

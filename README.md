@@ -25,13 +25,13 @@ a short story per post (with web cross-check), and publishes them to the site.
 signaldesk/
 ├── README.md            ← this file
 ├── site/                ← deployed on the VPS
-│   ├── app.py            Flask app (routes, /api/posts)
+│   ├── app.py            Flask app (routes, /api/posts, /api/enrichments)
 │   ├── db.py             SQLite schema + helpers
-│   ├── enrichment.py     loads site/enrichments.json (fact-check data)
+│   ├── enrichment.py     loads + writes site/enrichments.json (fact-check data)
 │   ├── tags.py           loads site/tags.json (topic tags)
 │   ├── tags.json         topic tags per story id
 │   ├── media.json        overlay: low-res previews for pre-media stories (see below)
-│   ├── enrichments.json  verified fact-check per story (see below)
+│   ├── enrichments.json  verified fact-check per story (seed only — see below)
 │   ├── templates/        Jinja2 templates
 │   ├── static/style.css  styling
 │   └── requirements.txt  Flask + gunicorn
@@ -39,6 +39,7 @@ signaldesk/
     ├── handles.json      ← channels to track (add handles here)
     ├── collect.py        fetch + dedupe (prints new posts JSON)
     ├── publish.py        POST stories to the VPS endpoint
+    ├── enrich.py         POST fact-check entries to the VPS /api/enrichments
     └── seen.json         (auto-created) ids already published
 ```
 
@@ -61,6 +62,19 @@ links. Entries keyed by story `id`:
 
 Stories without an entry render as-is (channel body + the original caveat).
 The fact-check block is built from real sources only — no invented citations.
+
+**Delivery path.** Fact-check data is NOT written to the server by hand. The
+cronjob writes entries to a scratch file and pushes them to the live site via
+`pipeline/enrich.py` (POST `/api/enrichments`, Bearer-token-protected — same
+token as `/api/posts`). The server validates each entry, writes it to
+`site/enrichments.json` server-side, and invalidates its in-process cache, so
+the story page renders the verified block immediately. The repo copy of
+`site/enrichments.json` is only the seed that ships with deploys — do not
+hand-edit it or commit new entries there.
+
+```
+python3 pipeline/enrich.py /tmp/enrichments-<run>.json
+```
 
 ## Topic tags (site/tags.json)
 

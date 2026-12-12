@@ -8,6 +8,7 @@ Public read-only site:
   /about               how it works
   /health              {status:ok, stories:N}
   /api/posts           (public-safe, token-protected) publish endpoint
+  /api/enrichments     (public-safe, token-protected) enrichment endpoint
 
 Rendered with real HTML; no auth required on read pages.
 """
@@ -230,6 +231,66 @@ def api_posts():
         media_videos=videos,
     )
     return jsonify({"id": sid, "created": created}), (201 if created else 200)
+
+
+@app.route("/api/enrichments", methods=["POST"])
+def api_enrichments():
+    """Token-protected: merge a fact-check enrichment entry into the server's
+    site/enrichments.json (the file rendered by the story route).
+
+    Body: {"id": N, "body": optional corrected text,
+           "verified": {"note": "...", "sources": [{"name": "...", "url": "https://..."}]}}
+    The story must already exist (publish it first via /api/posts).
+    """
+    auth = request.headers.get("Authorization", "")
+    if not TOKEN:
+        return jsonify({"error": "enrichment endpoint not configured"}), 503
+    expected = f"Bearer {TOKEN}"
+    if not hmac.compare_digest(auth, expected):
+        return jsonify({"error": "unauthorized"}), 401
+    try:
+        data = request.get_json(force=True)
+    except Exception:
+        return jsonify({"error": "invalid JSON"}), 400
+
+    try:
+        sid = int(data.get("id"))
+    except (TypeError, ValueError):
+        return jsonify({"error": "id required (int)"}), 400
+    if not get_story(sid):
+        return jsonify({"error": "story not found (publish the story first)"}), 404
+
+    verified = data.get("verified") if isinstance(data.get("verified"), dict) else {}
+    note = (verified.get("note") or "").strip()
+    if not note:
+        return jsonify({"error": "verified.note required"}), 400
+
+    sources = verified.get("sources") or []
+    if not isinstance(sources, list):
+        return jsonify({"error": "verified.sources must be a list"}), 400
+    clean_sources = []
+    for s in sources:
+        if not isinstance(s, dict):
+            continue
+        name = (s.get("name") or "").strip()
+        url = (s.get("url") or "").strip()
+        if not name or not url.startswith("https://"):
+            continue
+        clean_sources.append({"name": name, "url": url})
+        if len(clean_sources) >= 10:
+            break
+
+    entry = {
+        "id": sid,
+        "verified": {"note": note, "sources": clean_sources},
+    }
+    body = (data.get("body") or "").strip()
+    if body:
+        entry["body"] = body
+
+    existed = enrichment_mod.get_enrichment(sid) is not None
+    enrichment_mod.save_enrichment(entry)
+    return jsonify({"id": sid, "created": not existed}), (201 if not existed else 200)
 
 
 if __name__ == "__main__":

@@ -21,22 +21,34 @@ specific assertion, say so and do not invent a claim to check.
 - Prefer primary or reputable independent outlets (official filings, wire
   services, major financial/business press) — not re-posts or opinion pieces.
 
-## 3. Write the enrichment entry
+## 3. Write and push the enrichment entry
 
-Append a new entry to `site/enrichments.json` (inside the `entries` array),
-keyed by the story id that `pipeline/publish.py` prints for ok stories
-(`, story id N`):
+Write each entry to a scratch file — e.g. `/tmp/enrichments-<run>.json` — as a
+JSON array with one entry per story, keyed by the story id that
+`pipeline/publish.py` prints for ok stories (`, story id N`):
 
 ```json
-{
-  "id": <story id>,
-  "body": "optional corrected story body — present only if the channel body overstates or misstates the story",
-  "verified": {
-    "note": "what was confirmed and what remains channel-reported rather than independently verified",
-    "sources": [{"name": "<Source name>", "url": "https://…"}]
+[
+  {
+    "id": <story id>,
+    "body": "optional corrected story body — present only if the channel body overstates or misstates the story",
+    "verified": {
+      "note": "what was confirmed and what remains channel-reported rather than independently verified",
+      "sources": [{"name": "<Source name>", "url": "https://…"}]
+    }
   }
-}
+]
 ```
+
+Then push it to the portal with:
+
+```
+python3 pipeline/enrich.py /tmp/enrichments-<run>.json
+```
+
+This POSTs each entry to the server-side `/api/enrichments` endpoint (the
+server writes `site/enrichments.json` itself) and prints per-entry ok/FAIL
+with HTTP codes. A FAIL is reported as a failure — never as "ok".
 
 - `sources` lists only sources you actually loaded (HTTP 200) that state
   something about the claim. Never invent a source or URL.
@@ -46,6 +58,10 @@ keyed by the story id that `pipeline/publish.py` prints for ok stories
   allowed to be channel-restated with the required caveat); its enrichment
   then has `verified.note` saying no independent confirmation was found and
   NO sources — never a fake "verified" claim.
+
+The local `site/enrichments.json` in this repo is the seed that ships with the
+deploy — do not edit it by hand or commit new entries there; delivery is the
+endpoint's job.
 
 ## 4. Report honestly
 
