@@ -121,7 +121,7 @@ Everything below runs on your Linode VPS (Ubuntu 22.04+). **Confirmed settings:*
 - **Public domain:** `signaldesk.netserve.in`
 - **Deploy method:** guide-only — you run these steps manually (I have no SSH access)
 - **Cadence:** every 6 hours, Asia/Kolkata
-- **Handles:** `findevindex` (more to be added as you send them)
+- **Handles:** `findevindex`, `MeghUpdates`
 
 ### 1. Install base packages
 
@@ -299,10 +299,9 @@ The Hermes cronjob (`96f5e7ddbad2`, "SignalDesk — Telegram → stories", every
 Asia/Kolkata, deliver=origin) is **enabled** and runs the full collect → write → publish flow.
 It will not fabricate publish results if the endpoint is unreachable.
 
-Known limitation: the cronjob does **not** yet fact-check each new story or write it
-into `enrichments.json`. The fact-check protocol is documented in
-`pipeline/fact-check.md` (pick claims → web-check → write an entry keyed by the
-story id that `pipeline/publish.py` prints for ok stories). Wiring it in is a
-small change to the cron prompt — until then, stories render as published
-(channel body + caveat) and the fact-check block only appears when an entry is
-added by hand.
+Enrichment delivery is wired in: the cronjob publishes stories and pushes
+fact-check entries to `/api/enrichments` (see `pipeline/fact-check.md` and
+`pipeline/enrich.py`). Push failures outside a deploy window are expected and
+are reported as [FAIL] in the run output — check that the endpoint returns 201/200
+before relying on enrichment. Stories that fail to push render as published
+with the caveat and no fact-check block, never with a fabricated one.
